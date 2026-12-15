@@ -64,3 +64,9 @@ src/calculators/        one file per calculator + index.ts registry
 - **Native app stores (later):** wrap `dist/` with
   [Capacitor](https://capacitorjs.com/) for iOS/Android, or Tauri/Electron for
   desktop. The build uses relative paths so it works unchanged inside a wrapper.
+
+### GitHub Pages
+`.github/workflows/deploy.yml` tests, builds and publishes the app on every
+push (and can be run by hand from the Actions tab). One-time setup: make the
+repository public (or use a paid plan) and set **Settings → Pages → Source** to
+**GitHub Actions**. The app is then at `https://<owner>.github.io/<repo>/`.
