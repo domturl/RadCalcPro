@@ -34,7 +34,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         {calc ? (
-          <a className="back" href="#/" aria-label="Back to all calculators">‹</a>
+          <a className="back" href="#home" aria-label="Back to all calculators">‹</a>
         ) : (
           <span className="logo" aria-hidden>☢</span>
         )}
@@ -60,7 +60,7 @@ export default function App() {
                 <ul className="grid">
                   {CALCULATORS.filter((c) => c.category === cat).map((c) => (
                     <li key={c.id}>
-                      <a className="card" href={`#/${c.id}`}>
+                      <a className="card" href={`#${c.id}`}>
                         <span className="card-icon" aria-hidden>{c.icon}</span>
                         <span className="card-text">
                           <strong>{c.title}</strong>

@@ -4,7 +4,14 @@ import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.tsx'
 
-registerSW({ immediate: true })
+// Service workers are unavailable inside embedded/sandboxed viewers; skip there.
+if (window.top === window) {
+  try {
+    registerSW({ immediate: true })
+  } catch {
+    /* offline caching unavailable */
+  }
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
